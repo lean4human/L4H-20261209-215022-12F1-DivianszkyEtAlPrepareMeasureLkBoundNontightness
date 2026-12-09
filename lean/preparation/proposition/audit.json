@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty index type gives an empty sum and hence norm zero. The same formula applies to a one-row matrix and to matrices of ordinary positive size.",
+      "clause": "matrix-manhattan-norm",
+      "conclusion": "Summing the absolute values of all entries reproduces the stated Manhattan norm used by both maxima in the frozen statement.",
+      "definitions": "DivianszkyPrepareMeasure.manhattan sums |A i j| once over each pair of finite indices. The one-row norm used for vM reduces to the column sum in the definition of L.",
+      "dependencies": "The formula uses the real absolute value and the finite double sum. The corresponding paper definition is in the Notations paragraph on p. 7.",
+      "hypotheses": "The input entries are real and both index types are finite. Their finiteness is provided by Fintype, as required for the finite entrywise sum.",
+      "nonvacuity": "The domain includes a one-by-one real matrix with entry 1, whose entrywise norm is 1, as well as matrices with arbitrary real entries.",
+      "quantifiers": "The norm formula applies to arbitrary finite real matrices A. The target then instantiates the matrix dimensions by Fin n and Fin m.",
+      "scope_and_credit": "This clause preserves the authors’ norm convention on p. 7. It supplies the definitions used in the conjecture and carries no separate result attribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the unique empty sign row gives the zero product. For m = 0 the sum over columns is empty and its value is zero.",
+      "clause": "sign-vector-maximum",
+      "conclusion": "The sup′ over all such row signs is exactly the maximum of the row-vector Manhattan norm in Eq. (40).",
+      "definitions": "signValue sends the two Fin 2 elements to −1 and 1. The inner sum forms the column entry of vM, and the outer sum forms its row norm.",
+      "dependencies": "The definition uses signValue, a finite maximum over functions and entrywise real arithmetic. It refers to Eq. (40), consistent with Eq. (17).",
+      "hypotheses": "The sign-vector maximum needs only a finite real matrix and a nonempty indexing family. The constant zero Fin 2 assignment supplies nonemptiness.",
+      "nonvacuity": "The sign family is nonempty at every dimension. The matrix with one entry equal to 1 gives a value of 1 and shows the definition can be positive.",
+      "quantifiers": "For a fixed real matrix M, Finset.univ enumerates every function Fin n → Fin 2. Applying signValue to each component enumerates every row of n signs.",
+      "scope_and_credit": "L is the authors’ sign-vector bound on p. 7. The source uses this quantity on the right of the comparison in Lemma III.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unused label has a zero row in the grouped product. A constant assignment is allowed even when n < k, and empty matrix dimensions yield value zero.",
+      "clause": "grouped-matrix-maximum",
+      "conclusion": "Taking the Manhattan norm of the fiber sums and then the finite maximum over all assignments gives exactly L_k(M) in Eq. (39).",
+      "definitions": "For W(i,j) represented by the indicator of f(i)=j, entry (j,q) of the transpose product is the sum of M(i,q) over rows with label j. This is fiberSum.",
+      "dependencies": "fiberMax applies manhattan to fiberSum for every assignment. Lk selects this positive-k branch throughout the target. Eq. (39) and Notations supply the mapping.",
+      "hypotheses": "Each row of W has exactly one unit entry. A column may be zero, so all finite row assignments are allowed. The bound k ≥ 3 provides 0 < k.",
+      "nonvacuity": "For positive k the constant label 0 yields a row assignment for every n. With M equal to the one-by-one matrix (1), the grouped value is 1.",
+      "quantifiers": "For each fixed k ≥ 3 and M, the maximum ranges over all functions Fin n → Fin k. Choosing a label for every row enumerates the row selectors of W_{n,k}.",
+      "scope_and_credit": "The grouping convention comes from p. 7. The row function is a representation of the paper’s matrices, including empty groups permitted by the row condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant is fixed across n < k, empty rows or columns and the zero matrix. The corresponding group families still admit a row assignment for k ≥ 3.",
+      "clause": "row-choices-and-uniformity",
+      "conclusion": "A single chosen c at the given k must satisfy the inequality for every finite size and real matrix. The frozen assumptions describe precisely this dependency.",
+      "definitions": "The row condition is encoded by the function domain of fiberMax. The real witness c is the scalar named c_k in the frozen assumptions.",
+      "dependencies": "The row-choice encoding uses fiberSum and fiberMax, and the order of dependence follows directly from the binders in wishpool_target_prop.",
+      "hypotheses": "The target places only 3 ≤ k on the label count, and c is subject to c < k. Finset.univ permits rows to choose the same label and allows unused labels.",
+      "nonvacuity": "For each covered label count the matrix domain contains both zero and nonzero matrices. In particular, the one-by-one matrix (1) makes the comparison substantive.",
+      "quantifiers": "The outer universal k is followed by the existential real c before the universal dimensions n and m and matrix M. The row grouping itself ranges over every assignment.",
+      "scope_and_credit": "The source’s row convention is on p. 7. The archived interpretation of the p. 9 conjecture specifies the same matrix-independent coefficient at each k.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper settles the k = 2 case by its CHSH equality example. For empty dimensions or M = 0, both target quantities vanish and the weak inequality applies.",
+      "clause": "strict-uniform-bound",
+      "conclusion": "The conjunction requires c < k and L_k(M) ≤ c L(M) for every M. This establishes a strictly smaller uniform coefficient with a weak per-matrix inequality.",
+      "definitions": "The left-hand side uses the grouped Manhattan maximum of Eq. (39). The right-hand side uses the coefficient times the sign-vector maximum of Eq. (40).",
+      "dependencies": "The target uses the local definitions of Lk and L. The fixed upstream claim unfolds to the same proposition and result is its proof, with no upstream premise in the target.",
+      "hypotheses": "Integer k ≥ 3 in the frozen manuscript and natural k with 3 ≤ k have the same values. There are no additional restrictions on real matrix entries or dimensions.",
+      "nonvacuity": "The range starts at k = 3 and unrestricted finite matrices include M = (1), giving nonzero values. The uniform coefficient constrains those matrices too.",
+      "quantifiers": "For every natural k with 3 ≤ k, the target demands an existential real c before universally quantifying over n, m and the real matrix M.",
+      "scope_and_credit": "The paper’s authors establish Lemma III.4 and give the CHSH example, then conjecture non-tightness for greater k. The archived uniform reading is the one proved by TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "97368c84f045a9ceb76dc05b9ee9bf3e37cab4206353a1d7e282a287c1178515",
+  "repository": "lean4human/L4H-20261209-215022-12F1-DivianszkyEtAlPrepareMeasureLkBoundNontightness",
+  "reviewer_operation": "site-review-ReEp1wXmt_B3ayk4SMebKtZ8svwJcddVrciXueeT6iI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and decoded bilingual request cover real matrices, the entrywise norm, the sign maximum, row selectors with unused labels, the grouped transpose product and the uniform inequality for all k ≥ 3. These match the definitions in arXiv:2211.17185v2, §III.A, p. 7, the reference bound on p. 8 and the conjecture after the CHSH discussion on p. 9 under the archived uniform reading. Each obligation is anchored to the exact frozen README and corresponding Target.lean text. The factor-k bound and CHSH equality are attributed to the paper, and the complete proof of the frozen claim is attributed to the pinned TrureTuring declaration.",
+  "source_digest": "2983c6a8f4825dcf6b0aea9aa76beef03815ed92949719cd61a8f28069760101",
+  "target_id": "proposition"
+}

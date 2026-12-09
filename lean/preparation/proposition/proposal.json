@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a real $n\\times m$ matrix $M$, let $\\|A\\|_1=\\sum_{i,j}|A_{ij}|$ be the Manhattan norm of a real matrix, including a row vector. Define",
+      "id": "matrix-manhattan-norm",
+      "lean_fragment": "noncomputable def DivianszkyPrepareMeasure.manhattan {α β : Type*}\n    [Fintype α] [Fintype β] (A : Matrix α β ℝ) : ℝ :=\n  ∑ i, ∑ j, |A i j|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "L(M)=\\max_{v\\in\\{-1,1\\}^n}\\|vM\\|_1,\\qquad",
+      "id": "sign-vector-maximum",
+      "lean_fragment": "noncomputable def DivianszkyPrepareMeasure.L {n m : ℕ}\n    (M : Matrix (Fin n) (Fin m) ℝ) : ℝ :=\n  letI : Nonempty (Fin n → Fin 2) := ⟨fun _ => 0⟩\n  (Finset.univ : Finset (Fin n → Fin 2)).sup'\n    Finset.univ_nonempty\n    (fun v => ∑ j, |∑ i, DivianszkyPrepareMeasure.signValue (v i) * M i j|)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "L_k(M)=\\max_{W\\in W_{n,k}}\\|W^{\\mathsf T}M\\|_1,\n$$\nwhere $W_{n,k}$ consists of the $n\\times k$ matrices with one entry equal to $1$ in each row and all other entries equal to $0$.",
+      "id": "grouped-matrix-maximum",
+      "lean_fragment": "noncomputable def DivianszkyPrepareMeasure.fiberSum {n m k : ℕ} (f : Fin n → Fin k)\n    (M : Matrix (Fin n) (Fin m) ℝ) (j : Fin k) (q : Fin m) : ℝ :=\n  ∑ i, if f i = j then M i q else 0\n\nprivate noncomputable def DivianszkyPrepareMeasure.fiberMax {n m k : ℕ}\n    (hk : 0 < k) (M : Matrix (Fin n) (Fin m) ℝ) : ℝ :=\n  letI : Nonempty (Fin n → Fin k) := ⟨fun _ => ⟨0, hk⟩⟩\n  (Finset.univ : Finset (Fin n → Fin k)).sup'\n    Finset.univ_nonempty\n    (fun f => DivianszkyPrepareMeasure.manhattan\n      (fun j q => DivianszkyPrepareMeasure.fiberSum f M j q))\n\n/-- The k-message classical bound from Eq. (39). -/\nnoncomputable def DivianszkyPrepareMeasure.Lk (k : ℕ) {n m : ℕ}\n    (M : Matrix (Fin n) (Fin m) ℝ) : ℝ :=\n  if hk : 0 < k then DivianszkyPrepareMeasure.fiberMax hk M else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each row of $W$ chooses one message from $k$ labels. Labels may be unused. The constant $c_k$ is chosen before the dimensions $n,m$ and matrix $M$.",
+      "id": "row-choices-and-uniformity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 3 ≤ k → ∃ c : ℝ, c < k ∧\n    ∀ n m (M : Matrix (Fin n) (Fin m) ℝ),\n      DivianszkyPrepareMeasure.Lk k M ≤ c * DivianszkyPrepareMeasure.L M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $k\\ge 3$ there exists a real constant $c_k<k$ such that every real matrix $M$ of every finite size satisfies\n$$\nL_k(M)\\le c_k L(M).\n$$",
+      "id": "strict-uniform-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 3 ≤ k → ∃ c : ℝ, c < k ∧\n    ∀ n m (M : Matrix (Fin n) (Fin m) ℝ),\n      DivianszkyPrepareMeasure.Lk k M ≤ c * DivianszkyPrepareMeasure.L M",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-44ba2039995dfcf5517387d3f1eedbbb50c15c03",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the conjectured strict improvement in the coefficient as one real constant for each k ≥ 3, valid for all real finite matrices. The fixed TrureTuring theorem supplies the proof.",
+      "credit": "Péter Diviánszky, István Márton, Erika Bene and Tamás Vértesi gave the factor-k bound and the CHSH equality case in arXiv:2211.17185v2, then conjectured non-tightness for larger k. Proof credit for the uniform result is recorded via the fixed TrureTuring declaration.",
+      "motivation": "The k-message classical value is compared with a sign-vector benchmark for real witness matrices. A smaller universal factor improves that comparison at each label count above two.",
+      "statement": "For a real $n\\times m$ matrix $M$, let $\\|A\\|_1=\\sum_{i,j}|A_{ij}|$ be the Manhattan norm of a real matrix, including a row vector. Define\n$$\nL(M)=\\max_{v\\in\\{-1,1\\}^n}\\|vM\\|_1,\\qquad\nL_k(M)=\\max_{W\\in W_{n,k}}\\|W^{\\mathsf T}M\\|_1,\n$$\nwhere $W_{n,k}$ consists of the $n\\times k$ matrices with one entry equal to $1$ in each row and all other entries equal to $0$.\n\nLemma III.4 gives $L_k(M)\\le kL(M)$, and the paper shows that the coefficient $2$ is attained for $k=2$. Prove that for every integer $k\\ge 3$ there exists a real constant $c_k<k$ such that every real matrix $M$ of every finite size satisfies\n$$\nL_k(M)\\le c_k L(M).\n$$",
+      "title": "Diviánszky–Márton–Bene–Vértesi conjecture on uniform improvement of the prepare-and-measure bound"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定每个 k ≥ 3 的一个实数系数，并要求该系数对任意有限尺寸的实矩阵都严格改进原系数上界。证明引用 TrureTuring 的固定声明。",
+      "credit": "Péter Diviánszky、István Márton、Erika Bene 与 Tamás Vértesi 证明系数 k 的上界，给出 k = 2 的 CHSH 等号例，并提出更大 k 时的猜想。该猜想的一致改进证明归于固定的 TrureTuring 声明。",
+      "motivation": "制备与测量场景用符号向量界比较有限消息下的经典值。对每个至少为三的标签数收紧系数，可统一改善所有实见证矩阵上的比较。",
+      "statement": "设 $M$ 为实 $n\\times m$ 矩阵。记 $\\|A\\|_1=\\sum_{i,j}|A_{ij}|$ 为实矩阵的曼哈顿范数，行向量也采用此定义。令\n$$\nL(M)=\\max_{v\\in\\{-1,1\\}^n}\\|vM\\|_1,\\qquad\nL_k(M)=\\max_{W\\in W_{n,k}}\\|W^{\\mathsf T}M\\|_1,\n$$\n其中 $W_{n,k}$ 由每行恰有一个 $1$、其余条目全为 $0$ 的 $n\\times k$ 矩阵组成。\n\n引理 III.4 给出 $L_k(M)\\le kL(M)$，原文说明 $k=2$ 时系数 $2$ 可以达到。证明对每个整数 $k\\ge 3$，存在实常数 $c_k<k$，使得对任意有限尺寸的实矩阵 $M$ 都有\n$$\nL_k(M)\\le c_k L(M).\n$$",
+      "title": "Diviánszky、Márton、Bene 与 Vértesi 关于制备与测量上界可一致改进的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215022-12F1-DivianszkyEtAlPrepareMeasureLkBoundNontightness",
+  "review_scope": {
+    "boundary_cases": "The CHSH example is the sharp k = 2 boundary. For a covered k, empty dimensions or a zero matrix give both values zero, and unused labels give zero grouped rows.",
+    "correspondence": {
+      "conclusion": "For each eligible k a real c strictly below k gives L_k(M) ≤ c L(M) across all finite dimensions and all matrices.",
+      "correspondence": "The Lean binders put the witness after k and before n, m and M. The row-selector identity equates the grouped matrix entries, and the two values of Fin 2 encode the allowed signs.",
+      "definitions": "Notation and Eqs. (39)–(40) on p. 7 define the finite real matrices, row selectors, Manhattan norm and sign-vector maximum. Lean encodes each selector by its row-to-label function and its transpose product by fiberSum.",
+      "hypotheses": "The label count is an integer at least three and the input matrix is real of any finite dimensions. Each row uses exactly one label, and labels may be unused.",
+      "reviewer": "site-review-ReEp1wXmt_B3ayk4SMebKtZ8svwJcddVrciXueeT6iI",
+      "scope": "The target covers the p. 9 conjecture for all k ≥ 3 under the archived uniform reading. The p. 8 bound and the k = 2 CHSH example give the paper context, while the fixed TrureTuring theorem proves the frozen claim.",
+      "source_statement": "ArXiv:2211.17185v2, §III.A, p. 9, says “We conjecture that the bound is not tight for greater values of k.” It refers to Lemma III.4, Eq. (43), on p. 8. The archived reading in TrureTuring #20049 fixes the conjecture as a uniform factor improvement."
+    },
+    "dependencies": "The frozen target depends on its Mathlib imports and its own finite-sum and maximum definitions. The cited TrureTuring module is imported by the proof wrapper.",
+    "domains": "Natural dimensions index matrices by Fin n and Fin m. Entries and c are real. Natural k constrained by 3 ≤ k matches all integer label counts in the manuscript.",
+    "nonvacuity": "The constant function to label zero and sign assignment to a fixed sign show the finite maxima have candidates. For a single entry of 1 the two quantities are both 1.",
+    "preparer": "site-publication-44ba2039995dfcf5517387d3f1eedbbb50c15c03",
+    "reviewer": "site-review-ReEp1wXmt_B3ayk4SMebKtZ8svwJcddVrciXueeT6iI",
+    "source_sha256": "2983c6a8f4825dcf6b0aea9aa76beef03815ed92949719cd61a8f28069760101",
+    "target_digest": "34f4bd9cf31fc0f8f1863afa5e3a7bf1cdde1a1c1f586c7d80194a3b4c24c9c5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Péter Diviánszky",
+      "István Márton",
+      "Erika Bene",
+      "Tamás Vértesi"
+    ],
+    "locator": "§III.A, printed and PDF p. 9, the paragraph after Lemma III.5 discussing the CHSH case. The bound is Lemma III.4, Eq. (43), on p. 8. Definitions are Eqs. (39) and (40) on p. 7.",
+    "path": "README.md",
+    "prior_credit": "Diviánszky, Márton, Bene and Vértesi establish the factor k in Lemma III.4 and give the CHSH equality example for k = 2 on p. 9. The fixed TrureTuring declaration D5.S3.Quantum.Optimization.PrepareMeasureLkBound.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 proves the conjectured uniform improvement for every k ≥ 3.",
+    "revision": "44ba2039995dfcf5517387d3f1eedbbb50c15c03",
+    "sha256": "2983c6a8f4825dcf6b0aea9aa76beef03815ed92949719cd61a8f28069760101"
+  },
+  "source_digest": "2983c6a8f4825dcf6b0aea9aa76beef03815ed92949719cd61a8f28069760101",
+  "sources": {
+    "README.md": {
+      "sha256": "2983c6a8f4825dcf6b0aea9aa76beef03815ed92949719cd61a8f28069760101"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Basic.Sign.Basic\nimport Mathlib.LinearAlgebra.Matrix.Notation\nimport Mathlib.Tactic.Linarith\n\nopen scoped BigOperators Matrix\n\nnoncomputable def DivianszkyPrepareMeasure.signValue (s : Fin 2) : ℝ :=\n  if s = 0 then -1 else 1\n\nnoncomputable def DivianszkyPrepareMeasure.manhattan {α β : Type*}\n    [Fintype α] [Fintype β] (A : Matrix α β ℝ) : ℝ :=\n  ∑ i, ∑ j, |A i j|\n\n/-- The entry of the grouped matrix at message j and measurement q. -/\nnoncomputable def DivianszkyPrepareMeasure.fiberSum {n m k : ℕ} (f : Fin n → Fin k)\n    (M : Matrix (Fin n) (Fin m) ℝ) (j : Fin k) (q : Fin m) : ℝ :=\n  ∑ i, if f i = j then M i q else 0\n\nprivate noncomputable def DivianszkyPrepareMeasure.fiberMax {n m k : ℕ}\n    (hk : 0 < k) (M : Matrix (Fin n) (Fin m) ℝ) : ℝ :=\n  letI : Nonempty (Fin n → Fin k) := ⟨fun _ => ⟨0, hk⟩⟩\n  (Finset.univ : Finset (Fin n → Fin k)).sup'\n    Finset.univ_nonempty\n    (fun f => DivianszkyPrepareMeasure.manhattan\n      (fun j q => DivianszkyPrepareMeasure.fiberSum f M j q))\n\n/-- The k-message classical bound from Eq. (39). -/\nnoncomputable def DivianszkyPrepareMeasure.Lk (k : ℕ) {n m : ℕ}\n    (M : Matrix (Fin n) (Fin m) ℝ) : ℝ :=\n  if hk : 0 < k then DivianszkyPrepareMeasure.fiberMax hk M else 0\n\n/-- The sign-vector bound from Eq. (40). -/\nnoncomputable def DivianszkyPrepareMeasure.L {n m : ℕ}\n    (M : Matrix (Fin n) (Fin m) ℝ) : ℝ :=\n  letI : Nonempty (Fin n → Fin 2) := ⟨fun _ => 0⟩\n  (Finset.univ : Finset (Fin n → Fin 2)).sup'\n    Finset.univ_nonempty\n    (fun v => ∑ j, |∑ i, DivianszkyPrepareMeasure.signValue (v i) * M i j|)\n\n/-- The coefficient in Lemma III.4 can be uniformly improved for each k ≥ 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 3 ≤ k → ∃ c : ℝ, c < k ∧\n    ∀ n m (M : Matrix (Fin n) (Fin m) ℝ),\n      DivianszkyPrepareMeasure.Lk k M ≤ c * DivianszkyPrepareMeasure.L M\n",
+    "state": "preparing",
+    "target_digest": "34f4bd9cf31fc0f8f1863afa5e3a7bf1cdde1a1c1f586c7d80194a3b4c24c9c5"
+  },
+  "target_id": "proposition"
+}
