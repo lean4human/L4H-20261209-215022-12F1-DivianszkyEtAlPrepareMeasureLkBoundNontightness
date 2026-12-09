@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215022-12F1-DivianszkyEtAlPrepareMeasureLkBoundNontightness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a real $n\\times m$ matrix $M$, let $\\|A\\|_1=\\sum_{i,j}|A_{ij}|$ be the Manhattan norm of a real matrix, including a row vector. Define\n$$\nL(M)=\\max_{v\\in\\{-1,1\\}^n}\\|vM\\|_1,\\qquad\nL_k(M)=\\max_{W\\in W_{n,k}}\\|W^{\\mathsf T}M\\|_1,\n$$\nwhere $W_{n,k}$ consists of the $n\\times k$ matrices with one entry equal to $1$ in each row and all other entries equal to $0$.\n\nLemma III.4 gives $L_k(M)\\le kL(M)$, and the paper shows that the coefficient $2$ is attained for $k=2$. Prove that for every integer $k\\ge 3$ there exists a real constant $c_k<k$ such that every real matrix $M$ of every finite size satisfies\n$$\nL_k(M)\\le c_k L(M).\n$$",
+          "title": "Diviánszky–Márton–Bene–Vértesi conjecture on uniform improvement of the prepare-and-measure bound",
+          "value": "A smaller factor for each $k\\ge 3$ improves the comparison between the $k$-message classical value and the sign-vector bound uniformly over all witness matrices."
+        },
+        "zh": {
+          "statement": "设 $M$ 为实 $n\\times m$ 矩阵。记 $\\|A\\|_1=\\sum_{i,j}|A_{ij}|$ 为实矩阵的曼哈顿范数，行向量也采用此定义。令\n$$\nL(M)=\\max_{v\\in\\{-1,1\\}^n}\\|vM\\|_1,\\qquad\nL_k(M)=\\max_{W\\in W_{n,k}}\\|W^{\\mathsf T}M\\|_1,\n$$\n其中 $W_{n,k}$ 由每行恰有一个 $1$、其余条目全为 $0$ 的 $n\\times k$ 矩阵组成。\n\n引理 III.4 给出 $L_k(M)\\le kL(M)$，原文说明 $k=2$ 时系数 $2$ 可以达到。证明对每个整数 $k\\ge 3$，存在实常数 $c_k<k$，使得对任意有限尺寸的实矩阵 $M$ 都有\n$$\nL_k(M)\\le c_k L(M).\n$$",
+          "title": "Diviánszky、Márton、Bene 与 Vértesi 关于制备与测量上界可一致改进的猜想",
+          "value": "对每个 $k\\ge 3$ 改善系数，可以对所有见证矩阵一致收紧使用 $k$ 种消息时经典值相对于符号向量界的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Péter Diviánszky",
+          "István Márton",
+          "Erika Bene",
+          "Tamás Vértesi"
+        ],
+        "locator": "§III.A, printed and PDF p. 9, the paragraph after Lemma III.5 discussing the CHSH case. The bound is Lemma III.4, Eq. (43), on p. 8. Definitions are Eqs. (39) and (40) on p. 7.",
+        "path": "README.md",
+        "prior_credit": "Diviánszky, Márton, Bene and Vértesi establish the factor k in Lemma III.4 and give the CHSH equality example for k = 2 on p. 9. The fixed TrureTuring declaration D5.S3.Quantum.Optimization.PrepareMeasureLkBound.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 proves the conjectured uniform improvement for every k ≥ 3.",
+        "revision": "44ba2039995dfcf5517387d3f1eedbbb50c15c03",
+        "sha256": "2983c6a8f4825dcf6b0aea9aa76beef03815ed92949719cd61a8f28069760101"
+      },
+      "state": "preparing",
+      "target_digest": "34f4bd9cf31fc0f8f1863afa5e3a7bf1cdde1a1c1f586c7d80194a3b4c24c9c5"
+    }
+  }
 }
