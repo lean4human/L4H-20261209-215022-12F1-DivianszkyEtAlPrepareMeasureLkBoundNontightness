@@ -24,6 +24,30 @@
           "value": "对每个 $k\\ge 3$ 改善系数，可以对所有见证矩阵一致收紧使用 $k$ 种消息时经典值相对于符号向量界的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The CHSH example is the sharp k = 2 boundary. For a covered k, empty dimensions or a zero matrix give both values zero, and unused labels give zero grouped rows.",
+        "correspondence": {
+          "conclusion": "For each eligible k a real c strictly below k gives L_k(M) ≤ c L(M) across all finite dimensions and all matrices.",
+          "correspondence": "The Lean binders put the witness after k and before n, m and M. The row-selector identity equates the grouped matrix entries, and the two values of Fin 2 encode the allowed signs.",
+          "definitions": "Notation and Eqs. (39)–(40) on p. 7 define the finite real matrices, row selectors, Manhattan norm and sign-vector maximum. Lean encodes each selector by its row-to-label function and its transpose product by fiberSum.",
+          "hypotheses": "The label count is an integer at least three and the input matrix is real of any finite dimensions. Each row uses exactly one label, and labels may be unused.",
+          "reviewer": "site-review-ReEp1wXmt_B3ayk4SMebKtZ8svwJcddVrciXueeT6iI",
+          "scope": "The target covers the p. 9 conjecture for all k ≥ 3 under the archived uniform reading. The p. 8 bound and the k = 2 CHSH example give the paper context, while the fixed TrureTuring theorem proves the frozen claim.",
+          "source_statement": "ArXiv:2211.17185v2, §III.A, p. 9, says “We conjecture that the bound is not tight for greater values of k.” It refers to Lemma III.4, Eq. (43), on p. 8. The archived reading in TrureTuring #20049 fixes the conjecture as a uniform factor improvement."
+        },
+        "dependencies": "The frozen target depends on its Mathlib imports and its own finite-sum and maximum definitions. The cited TrureTuring module is imported by the proof wrapper.",
+        "domains": "Natural dimensions index matrices by Fin n and Fin m. Entries and c are real. Natural k constrained by 3 ≤ k matches all integer label counts in the manuscript.",
+        "evidence": {
+          "audit_sha256": "afe48560c19065807a305d9c0c4ae4d2d70908b1a009341f93a2c7513250ca8b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "97368c84f045a9ceb76dc05b9ee9bf3e37cab4206353a1d7e282a287c1178515"
+        },
+        "nonvacuity": "The constant function to label zero and sign assignment to a fixed sign show the finite maxima have candidates. For a single entry of 1 the two quantities are both 1.",
+        "preparer": "site-publication-44ba2039995dfcf5517387d3f1eedbbb50c15c03",
+        "reviewer": "site-review-ReEp1wXmt_B3ayk4SMebKtZ8svwJcddVrciXueeT6iI",
+        "source_sha256": "2983c6a8f4825dcf6b0aea9aa76beef03815ed92949719cd61a8f28069760101",
+        "target_digest": "34f4bd9cf31fc0f8f1863afa5e3a7bf1cdde1a1c1f586c7d80194a3b4c24c9c5"
+      },
       "source": {
         "authors": [
           "Péter Diviánszky",
@@ -37,7 +61,7 @@
         "revision": "44ba2039995dfcf5517387d3f1eedbbb50c15c03",
         "sha256": "2983c6a8f4825dcf6b0aea9aa76beef03815ed92949719cd61a8f28069760101"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "34f4bd9cf31fc0f8f1863afa5e3a7bf1cdde1a1c1f586c7d80194a3b4c24c9c5"
     }
   }
